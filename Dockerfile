@@ -15,11 +15,13 @@ WORKDIR /app
 
 COPY Cargo.toml Cargo.lock ./
 RUN mkdir src && echo "fn main() {}" > src/main.rs
-RUN cargo build --release
+# --locked: build exactly what Cargo.lock names, or fail. Without it a stale
+# lock would be re-resolved here, outside the 7-day publish age.
+RUN cargo build --release --locked
 RUN rm -rf src
 
 COPY src ./src
-RUN touch src/main.rs && cargo build --release
+RUN touch src/main.rs && cargo build --release --locked
 
 # Runtime: the 3-day-delayed, signature-verified copy of gcr.io/distroless/cc-debian13:nonroot
 # published by chainringlabs/base-images. Renovate moves the digest when `aged` moves.
