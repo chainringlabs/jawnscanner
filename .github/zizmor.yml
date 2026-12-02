@@ -1,0 +1,10 @@
+# zizmor reports the cargo caches in ci.yml's lint and test jobs because the
+# same file also holds the `image` job, which publishes. Those two jobs run
+# with a token that can only read the repository, and their cache never
+# reaches the image: the `image` job builds inside Docker from the lock file.
+# Ignored by file rather than inline so the action pin comments stay in the
+# form Renovate updates.
+rules:
+  cache-poisoning:
+    ignore:
+      - ci.yml
