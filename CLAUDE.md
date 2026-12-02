@@ -9,7 +9,7 @@ Prometheus exporter that tracks TSA security checkpoint wait times at PHL (Phila
 - HTTP Client: reqwest (rustls)
 - Metrics: prometheus crate
 - Runtime: tokio
-- Container: distroless (gcr.io/distroless/cc-debian13:nonroot)
+- Container: distroless (`ghcr.io/chainringlabs/base/cc-debian13-nonroot:aged`, the 3-day-delayed copy of `gcr.io/distroless/cc-debian13:nonroot` from chainringlabs/base-images)
 
 ## Commands
 - `cargo build --release` — Build optimized binary

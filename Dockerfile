@@ -21,7 +21,9 @@ RUN rm -rf src
 COPY src ./src
 RUN touch src/main.rs && cargo build --release
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
+# Runtime: the 3-day-delayed, signature-verified copy of gcr.io/distroless/cc-debian13:nonroot
+# published by chainringlabs/base-images. Renovate moves the digest when `aged` moves.
+FROM ghcr.io/chainringlabs/base/cc-debian13-nonroot:aged@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
 
 COPY --from=builder /app/target/release/jawnscanner /
 
