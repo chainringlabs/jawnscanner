@@ -1,15 +1,13 @@
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS builder
+# The same Rust major.minor as rust-toolchain.toml, so the image is built with the
+# Rust that CI tests on. The shared workflow lint fails when they differ.
+FROM rust:1.100-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS builder
 
+# aws-lc-sys (TLS) compiles C code.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl \
     build-essential \
     cmake \
     pkg-config \
-    ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.94.0
-ENV PATH="/root/.cargo/bin:${PATH}"
 
 WORKDIR /app
 
