@@ -107,7 +107,7 @@ docker run -d -p 9101:9101 ghcr.io/chainringlabs/jawnscanner:latest
 
 ### From Source
 
-Requires Rust 1.83+ (developed against 1.94).
+Requires Rust through [rustup](https://rustup.rs), which installs the release `rust-toolchain.toml` names.
 
 ```bash
 cargo build --release
